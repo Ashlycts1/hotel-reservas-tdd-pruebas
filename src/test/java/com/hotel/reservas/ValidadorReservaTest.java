@@ -1,0 +1,19 @@
+package com.hotel.reservas;
+
+import org.junit.jupiter.api.Test;
+
+import java.time.LocalDate;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+class ValidadorReservaTest {
+
+    private static final LocalDate HOY = LocalDate.of(2026, 12, 4);
+    private final ValidadorReserva validador = new ValidadorReserva();
+
+    @Test
+    void test1_clienteEnBlanco_pideDatosRequeridos() {
+        SolicitudReserva s = new SolicitudReserva("205", "", "2026-12-20");
+        assertEquals("Debe ingresar los datos requeridos", validador.validar(s, HOY));
+    }
+}
