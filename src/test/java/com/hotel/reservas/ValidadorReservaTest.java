@@ -32,4 +32,9 @@ class ValidadorReservaTest {
         SolicitudReserva s = new SolicitudReserva("205", "Maria", "2026-12-03");
         assertEquals("Debe ingresar una fecha valida", validador.validar(s, HOY));
     }
+    @Test
+    void test5_datosCorrectos_registroExitoso() {
+        SolicitudReserva s = new SolicitudReserva("305", "Maria", "2026-12-20");
+        assertEquals("El registro ha sido exitoso", validador.validar(s, HOY));
+    }
 }
