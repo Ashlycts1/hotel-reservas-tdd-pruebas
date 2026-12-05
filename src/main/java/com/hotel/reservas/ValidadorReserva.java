@@ -11,6 +11,9 @@ public class ValidadorReserva {
         if (!habitacionValida(solicitud.habitacion())) {
             return Mensaje.HABITACION.getTexto();
         }
+        if (solicitud.cliente().chars().filter(Character::isLetter).count() < 4) {
+            return Mensaje.NOMBRE.getTexto();
+        }
         return "";
     }
 
