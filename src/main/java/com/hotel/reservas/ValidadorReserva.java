@@ -18,7 +18,7 @@ public class ValidadorReserva {
         if (!fechaValida(solicitud.fecha(), hoy)) {
             return Mensaje.FECHA.getTexto();
         }
-        return "";
+        return Mensaje.EXITO.getTexto();
     }
 
     private boolean hayVacios(SolicitudReserva s) {
