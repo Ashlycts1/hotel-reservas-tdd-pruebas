@@ -64,4 +64,9 @@ class LoginAcmeBankIT {
         iniciarSesion("pedro", "clave_incorrecta");
         assertEquals("Credenciales inválidas", leerMensaje());
     }
+    @Test
+    void escenario3_camposVacios() {
+        iniciarSesion("", "");
+        assertEquals("Todos los campos son obligatorios", leerMensaje());
+    }
 }
