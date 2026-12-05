@@ -6,7 +6,7 @@ import java.time.format.DateTimeParseException;
 public class ValidadorReserva {
 
     public String validar(SolicitudReserva solicitud, LocalDate hoy) {
-        if (hayVacios(solicitud)) {
+        if (hayCamposVacios(solicitud)) {
             return Mensaje.VACIO.getTexto();
         }
         if (!habitacionValida(solicitud.habitacion())) {
@@ -21,7 +21,7 @@ public class ValidadorReserva {
         return Mensaje.EXITO.getTexto();
     }
 
-    private boolean hayVacios(SolicitudReserva s) {
+    private boolean hayCamposVacios(SolicitudReserva s) {
         return s.habitacion().isBlank() || s.cliente().isBlank() || s.fecha().isBlank();
     }
 
