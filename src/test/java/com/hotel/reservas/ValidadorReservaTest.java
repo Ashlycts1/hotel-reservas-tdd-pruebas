@@ -16,4 +16,9 @@ class ValidadorReservaTest {
         SolicitudReserva s = new SolicitudReserva("205", "", "2026-12-20");
         assertEquals("Debe ingresar los datos requeridos", validador.validar(s, HOY));
     }
+    @Test
+    void test2_habitacionConLetra_esInvalida() {
+        SolicitudReserva s = new SolicitudReserva("1A5", "Maria", "2026-12-20");
+        assertEquals("Ingrese una habitación valida", validador.validar(s, HOY));
+    }
 }
