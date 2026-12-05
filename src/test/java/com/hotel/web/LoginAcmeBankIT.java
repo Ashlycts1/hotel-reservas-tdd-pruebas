@@ -59,4 +59,9 @@ class LoginAcmeBankIT {
         iniciarSesion("admin", "12345");
         assertEquals("Bienvenido, admin", leerMensaje());
     }
+    @Test
+    void escenario2_credencialesInvalidas() {
+        iniciarSesion("pedro", "clave_incorrecta");
+        assertEquals("Credenciales inválidas", leerMensaje());
+    }
 }
