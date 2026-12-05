@@ -1,7 +1,8 @@
 package com.hotel.reservas;
 
 public enum Mensaje {
-    VACIO("Debe ingresar los datos requeridos");
+    VACIO("Debe ingresar los datos requeridos"),
+    HABITACION("Ingrese una habitación valida");
 
     private final String texto;
 
