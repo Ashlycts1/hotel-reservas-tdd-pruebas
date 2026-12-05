@@ -27,4 +27,9 @@ class ValidadorReservaTest {
         assertEquals("Recuerde que el nombre del cliente debe contener al menos cuatro caracteres",
                 validador.validar(s, HOY));
     }
+    @Test
+    void test4_fechaPasada_esInvalida() {
+        SolicitudReserva s = new SolicitudReserva("205", "Maria", "2026-12-03");
+        assertEquals("Debe ingresar una fecha valida", validador.validar(s, HOY));
+    }
 }
