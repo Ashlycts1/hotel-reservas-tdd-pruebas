@@ -10,6 +10,7 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import java.nio.file.Paths;
 import java.time.Duration;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 class LoginAcmeBankIT {
@@ -52,5 +53,10 @@ class LoginAcmeBankIT {
     @Test
     void configuracionCorrecta() {
         assertNotNull(driver.getTitle());
+    }
+    @Test
+    void escenario1_loginExitoso() {
+        iniciarSesion("admin", "12345");
+        assertEquals("Bienvenido, admin", leerMensaje());
     }
 }
