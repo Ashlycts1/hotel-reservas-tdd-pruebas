@@ -21,4 +21,10 @@ class ValidadorReservaTest {
         SolicitudReserva s = new SolicitudReserva("1A5", "Maria", "2026-12-20");
         assertEquals("Ingrese una habitación valida", validador.validar(s, HOY));
     }
+    @Test
+    void test3_nombreConTresLetras_esInvalido() {
+        SolicitudReserva s = new SolicitudReserva("205", "Li2o", "2026-12-20");
+        assertEquals("Recuerde que el nombre del cliente debe contener al menos cuatro caracteres",
+                validador.validar(s, HOY));
+    }
 }
