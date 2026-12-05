@@ -11,7 +11,7 @@ public class ValidadorReserva {
         if (!habitacionValida(solicitud.habitacion())) {
             return Mensaje.HABITACION.getTexto();
         }
-        if (solicitud.cliente().chars().filter(Character::isLetter).count() < 4) {
+        if (!nombreValido(solicitud.cliente())) {
             return Mensaje.NOMBRE.getTexto();
         }
         return "";
@@ -23,5 +23,9 @@ public class ValidadorReserva {
 
     private boolean habitacionValida(String habitacion) {
         return habitacion.matches("[123]\\d{2}");
+    }
+
+    private boolean nombreValido(String cliente) {
+        return cliente.chars().filter(Character::isLetter).count() >= 4;
     }
 }
